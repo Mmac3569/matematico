@@ -1,8 +1,10 @@
+nav { justify-content: left; }
+
 nav a { color: black; }
 
 .nav-link {
-    margin: 12px 0 0 0;
     font-size: 1.1em;
+    padding-left: 2em;
 }
 
 .panel {
@@ -39,6 +41,8 @@ nav a { color: black; }
     text-align: center;
     padding: 10px;
 }
+
+#banner-text { padding-right: 1em; }
 
 .control-button { cursor: pointer; padding: 8px 12px; }
 .control-button:disabled { background-color: gray; cursor: default; }
