@@ -1,0 +1,69 @@
+nav { justify-content: left; }
+
+nav a { color: black; }
+
+.nav-link {
+    font-size: 1.1em;
+    padding-left: 2em;
+}
+
+.panel {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    gap: 8px;
+    margin: 6% auto 0 auto;
+    max-width: 320px;
+    padding: 0 16px;
+}
+
+.panel[hidden], section[hidden], article[hidden], .banner[hidden] { display: none; }
+
+.panel input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    font-size: 16px;
+    text-align: center;
+}
+
+#code-in { text-transform: uppercase; letter-spacing: 3px; }
+
+.or { margin: 24px 0 0 0; color: gray; }
+
+.error { color: #c0392b; min-height: 1.2em; text-align: center; }
+
+.muted { color: gray; font-size: 14px; }
+
+.banner {
+    background: #fdecea;
+    color: #c0392b;
+    text-align: center;
+    padding: 10px;
+}
+
+#banner-text { padding-right: 1em; }
+
+.control-button { cursor: pointer; padding: 8px 12px; }
+.control-button:disabled { background-color: gray; cursor: default; }
+
+.lobby { margin-top: 5%; }
+
+#players-div ul { list-style: none; padding: 0; margin: 0; }
+#players-div li { margin-top: 6px; font-size: 18px; }
+#players-div .tag { color: gray; font-size: 13px; }
+
+.code-line { font-size: 20px; margin: 0 0 8px 0; }
+.code-line strong { letter-spacing: 3px; font-size: 26px; }
+
+#results-table td { padding-bottom: 4px; }
+#results-table tr.me td { font-weight: bold; }
+
+@media (max-width: 520px) {
+    .button, .counting-square {
+        height: 44px;
+        width: 44px;
+        font-size: x-large;
+    }
+    article { margin-left: 5%; margin-right: 5%; }
+}
