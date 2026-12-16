@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 
-const MAX_PLAYERS = 8;
+const MAX_PLAYERS = 32;
 const MAX_NICK_LENGTH = 20;
 const MAX_MESSAGE_LENGTH = 2000;
 const NUMBER_COUNT = 25; // one number for each cell of the 5x5 grid
