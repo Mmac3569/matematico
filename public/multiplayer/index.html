@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematico - multiplayer</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="/counting-script.js"></script>
+    <script src="multiplayer.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1 id="header">Matematico multiplayer</h1>
+    </header>
+    <nav>
+        <a href="/"><h2 class="nav-link">hra pro jednoho hráče</h2></a>
+    </nav>
+
+    <div id="banner" class="banner" hidden>
+        <span id="banner-text"></span>
+        <button class="control-button" id="banner-btn">Zpět na začátek</button>
+    </div>
+
+    <!-- 1) Přezdívka + vytvoření / připojení do hry -->
+    <section id="screen-join" class="panel">
+        <label for="nick-in">Tvoje přezdívka</label>
+        <input type="text" id="nick-in" maxlength="20" placeholder="přezdívka" autocomplete="off">
+
+        <button class="control-button" id="create-btn">Vytvořit novou hru</button>
+
+        <p class="or">nebo se připoj ke kamarádům</p>
+
+        <label for="code-in">Kód hry</label>
+        <input type="text" id="code-in" maxlength="6" placeholder="kód hry" autocomplete="off" autocapitalize="characters">
+        <button class="control-button" id="join-btn">Připojit</button>
+
+        <p id="join-error" class="error" role="alert"></p>
+    </section>
+
+    <!-- 2) Čekárna -->
+    <section id="screen-lobby" hidden>
+        <div id="flex-container" class="lobby">
+            <div id="game-control">
+                <p class="code-line">Kód hry: <strong id="code-display"></strong></p>
+                <button class="control-button" id="copy-btn">Kopírovat odkaz</button>
+                <span id="copy-status" class="muted"></span><br><br>
+
+                <label>Rychlost hry</label><br>
+                <input type="radio" name="speed" id="speed-7" value="7" class="host-only">
+                <label for="speed-7">Pomalá (7 vteřin)</label><br>
+                <input type="radio" name="speed" id="speed-5" value="5" class="host-only" checked>
+                <label for="speed-5">Normální (5 vteřin)</label><br>
+                <input type="radio" name="speed" id="speed-3" value="3" class="host-only">
+                <label for="speed-3">Rychlá (3 vteřiny)</label><br>
+                <input type="radio" name="speed" id="speed-1" value="1" class="host-only">
+                <label for="speed-1">Nemožná (1 vteřina)</label><br>
+                <input type="checkbox" id="game-for-zero" class="host-only">
+                <label for="game-for-zero">Hra na nulu</label><br>
+
+                <button class="control-button" id="start-btn" hidden>Start</button>
+                <button class="control-button" id="leave-btn">Opustit hru</button>
+                <p id="lobby-note" class="muted"></p>
+            </div>
+            <div id="players-div">
+                <h3>Hráči</h3>
+                <ul id="players-list"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) Hra + výsledky -->
+    <section id="screen-game" hidden>
+        <div id="flex-container">
+            <div id="number-display-container">
+                <label id="remaining-display">Zbývá čísel: 25</label>
+                <label class="number-display" id="number-display">0</label>
+                <div id="time-display">
+                    <div id="time-progress"></div>
+                </div>
+                <label class="number-display" id="high-score-display" hidden>0</label>
+                <p id="wait-status" class="muted"></p>
+            </div>
+
+            <table id="board"></table>
+        </div>
+
+        <article id="results" hidden>
+            <h3 id="results-header">Výsledky</h3>
+            <p id="results-mode" class="muted"></p>
+            <table id="results-table">
+                <tr>
+                    <td class="combination column-title">Pořadí</td>
+                    <td class="combination column-title">Hráč</td>
+                    <td class="column-title">Skóre</td>
+                </tr>
+            </table>
+            <br>
+            <button class="control-button" id="rematch-btn" hidden>Hrát znovu</button>
+            <button class="control-button" id="leave-btn-2">Opustit hru</button>
+            <p id="results-note" class="muted"></p>
+        </article>
+    </section>
+</body>
+</html>

@@ -1,3 +1,6 @@
 .idea
 /matematicodb/inc/config.php
 login/
+node_modules/
+.wrangler/
+.dev.vars
