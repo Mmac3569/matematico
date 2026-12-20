@@ -28,6 +28,9 @@ nav a { color: black; }
 }
 
 #code-in { text-transform: uppercase; letter-spacing: 3px; }
+#code-lbl { margin-top: 0.8em }
+#btn-row { display: flex; flex-flow: row wrap; }
+#create-btn { margin-left: 2em; }
 
 .or { margin: 24px 0 0 0; color: gray; }
 
@@ -44,7 +47,7 @@ nav a { color: black; }
 
 #banner-text { padding-right: 1em; }
 
-.control-button { cursor: pointer; padding: 8px 12px; }
+.control-button { padding: 8px 12px; }
 .control-button:disabled { background-color: gray; cursor: default; }
 
 .lobby { margin-top: 5%; }
