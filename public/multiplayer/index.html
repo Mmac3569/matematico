@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="styles.css">
     <script src="/counting-script.js"></script>
+    <script src="qrcode.js"></script>
     <script src="multiplayer.js" defer></script>
 </head>
 <body>
@@ -45,7 +46,11 @@
             <div id="game-control">
                 <p class="code-line">Kód hry: <strong id="code-display"></strong></p>
                 <button class="control-button" id="copy-btn">Kopírovat odkaz</button>
-                <span id="copy-status" class="muted"></span><br><br>
+                <span id="copy-status" class="muted"></span>
+                <div id="qr-box">
+                    <div id="qr-code"></div>
+                    <p class="muted">Naskenuj a připoj se</p>
+                </div>
 
                 <label>Rychlost hry</label><br>
                 <input type="radio" name="speed" id="speed-7" value="7" class="host-only">
