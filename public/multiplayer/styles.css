@@ -73,5 +73,5 @@ nav a { color: black; }
 
 #qr-box { margin: 14px 0; text-align: center; }
 #qr-box[hidden] { display: none; }
-#qr-code svg { width: 180px; height: 180px; display: block; margin: 0 auto; border: 1px solid #ddd; }
-#qr-box p { margin: 4px 0 0 0; }
+#qr-code svg { width: 180px; height: 180px; display: block; border: 1px solid #ddd; }
+#qr-box p { margin: 4px 0 0 0; text-align: left; padding-left: 32px; }
