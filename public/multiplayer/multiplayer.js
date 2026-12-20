@@ -99,7 +99,7 @@ function fromBomberTagger(letter) {
     function readNick() {
         const nick = $("nick-in").value.replace(/\s+/g, " ").trim();
         if (!nick) {
-            setJoinError("Nejdřív si zadej přezdívku.");
+            setJoinError("Nejdřív zadej přezdívku.");
             $("nick-in").focus();
             return null;
         }
