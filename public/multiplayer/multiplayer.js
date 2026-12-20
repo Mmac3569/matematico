@@ -250,6 +250,7 @@ function fromBomberTagger(letter) {
 
     function renderLobby(s, isHost) {
         $("code-display").textContent = roomCode;
+        renderQr();
 
         const speedRadio = document.querySelector(`input[name="speed"][value="${s.settings.speed}"]`);
         if (speedRadio) speedRadio.checked = true;
@@ -288,8 +289,52 @@ function fromBomberTagger(letter) {
         });
     }
 
+    function shareLink() {
+        return `${location.origin}/multiplayer/?code=${roomCode}`;
+    }
+
+    // Draws the share link as a QR code (SVG, so it stays sharp at any size).
+    let qrDrawnFor = null;
+    function renderQr() {
+        if (qrDrawnFor === roomCode) return;
+        const box = $("qr-code");
+        try {
+            const qr = qrcode(0, "M");
+            qr.addData(shareLink());
+            qr.make();
+            const n = qr.getModuleCount();
+            const quiet = 4; // white border required by QR scanners
+            let path = "";
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    if (qr.isDark(r, c)) path += `M${c + quiet} ${r + quiet}h1v1h-1z`;
+                }
+            }
+            const size = n + quiet * 2;
+            const ns = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(ns, "svg");
+            svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+            svg.setAttribute("role", "img");
+            svg.setAttribute("aria-label", "QR kód pro připojení do hry");
+            svg.setAttribute("shape-rendering", "crispEdges");
+            const bg = document.createElementNS(ns, "rect");
+            bg.setAttribute("width", size);
+            bg.setAttribute("height", size);
+            bg.setAttribute("fill", "#fff");
+            const dark = document.createElementNS(ns, "path");
+            dark.setAttribute("d", path);
+            dark.setAttribute("fill", "#000");
+            svg.append(bg, dark);
+            box.textContent = "";
+            box.appendChild(svg);
+            qrDrawnFor = roomCode;
+        } catch {
+            $("qr-box").hidden = true; // the link and code still work without it
+        }
+    }
+
     async function copyLink() {
-        const link = `${location.origin}/multiplayer/?code=${roomCode}`;
+        const link = shareLink();
         try {
             await navigator.clipboard.writeText(link);
             $("copy-status").textContent = "Zkopírováno!";
