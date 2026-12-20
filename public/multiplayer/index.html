@@ -29,10 +29,12 @@
         <label for="nick-in">Tvoje přezdívka</label>
         <input type="text" id="nick-in" maxlength="20" placeholder="přezdívka" autocomplete="off">
 
-        <label for="code-in">Zadej kód hry nebo vytvoř novou hru</label>
+        <label for="code-in" id="code-lbl">Zadej kód hry nebo vytvoř novou hru</label>
         <input type="text" id="code-in" maxlength="6" placeholder="kód hry" autocomplete="off" autocapitalize="characters">
-        <button class="control-button" id="join-btn">Připojit</button>
-        <button class="control-button" id="create-btn">Vytvořit novou hru</button>
+        <div id="btn-row">
+            <button class="control-button" id="join-btn">Připojit</button>
+            <button class="control-button" id="create-btn">Vytvořit novou hru</button>
+        </div>
 
         <p id="join-error" class="error" role="alert"></p>
     </section>
